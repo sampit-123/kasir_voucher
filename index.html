@@ -3,96 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Kasir & Manajemen Agen Voucher v1.8</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Kasir &amp; Manajemen Agen Voucher (v1.8.5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    body { font-family: 'Inter', sans-serif; }
     .font-struk { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
-<body class="text-slate-800">
+<body class="bg-slate-200 text-slate-800 min-h-screen">
 
-  <!-- ==================== PORTAL LOGIN ==================== -->
+  <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-8 border border-slate-200">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 p-8">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blue-600 text-white font-bold text-2xl mb-3">V</div>
-        <h1 class="text-2xl font-bold text-slate-900">Portal Kasir Agen Voucher</h1>
-        <p class="text-sm text-slate-500 mt-1">Masuk sebagai Admin atau Staf Lapangan</p>
-        <span class="inline-block mt-2 text-[11px] font-semibold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Versi 1.8 &bull; Multi-Server &amp; Laporan</span>
+        <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">VOUCHER SYSTEM v1.8.5</span>
+        <h1 class="text-2xl font-bold text-slate-900">Kasir &amp; Agen Voucher</h1>
+        <p class="text-sm text-slate-500 mt-1">Masuk untuk mengelola stok, penjualan &amp; piutang</p>
       </div>
+
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Username</label>
-          <input type="text" id="loginUser" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan username" />
+          <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+          <input type="text" id="loginUser" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm" placeholder="Masukkan username" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
-          <input type="password" id="loginPass" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="••••••••" />
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input type="password" id="loginPass" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm" placeholder="Masukkan password" />
         </div>
-        <button type="submit" id="btnLogin" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition shadow">
+        <div id="loginError" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" id="btnLogin" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition shadow-md shadow-blue-600/20 text-sm">
           Masuk ke Sistem
         </button>
       </form>
-      <p id="loginError" class="text-red-600 text-sm text-center mt-3 hidden"></p>
     </div>
   </div>
 
-  <!-- ==================== DASHBOARD UTAMA ==================== -->
-  <div id="appSection" class="hidden min-h-screen flex flex-col">
-    <header class="bg-slate-900 text-white px-4 md:px-8 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-lg md:text-xl font-bold tracking-tight">Kasir &amp; Manajemen Agen Voucher</h1>
-          <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-600/30 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded-full">v1.8</span>
+  <!-- ==================== MAIN APP ==================== -->
+<div id="appSection" class="hidden min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">VK</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-900 text-sm sm:text-base">Kasir Voucher</span>
+              <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">v1.8.5</span>
+            </div>
+            <div class="text-xs text-slate-500">
+              User: <strong id="displayUser" class="text-slate-700"></strong>
+              (<span id="displayRole" class="uppercase font-semibold text-blue-600"></span>)
+              &bull; Server: <strong id="displayServerScope" class="text-slate-700">-</strong>
+            </div>
+          </div>
         </div>
-        <p class="text-xs text-slate-400">
-          User: <span id="displayUser" class="text-white font-semibold"></span>
-          (<span id="displayRole" class="uppercase text-amber-400 font-bold"></span>)
-          &bull; Server Akses: <span id="displayServerScope" class="text-emerald-300 font-semibold">-</span>
-        </p>
+
+        <div class="flex items-center gap-2">
+          <button onclick="loadAllData()" class="px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+            ↻ Refresh Data
+          </button>
+          <button onclick="logout()" class="px-3 py-1.5 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition">
+            Keluar
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="loadAllData()" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-2 rounded-lg font-medium transition">↻ Refresh Data</button>
-        <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-xs px-3 py-2 rounded-lg font-medium transition">Keluar</button>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto border-t border-slate-100">
+        <button onclick="switchTab('tabKasirJual')" id="navKasirJual" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">
+          Kasir Penjualan &amp; Tagihan
+        </button>
+        <button onclick="switchTab('tabKasirTambah')" id="navKasirTambah" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          Kasir Tambah Voucher
+        </button>
+        <button onclick="switchTab('tabRiwayat')" id="navRiwayat" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          Riwayat Transaksi
+        </button>
+        <button onclick="switchTab('tabLaporan')" id="navLaporan" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          Laporan Transaksi
+        </button>
+        <button onclick="switchTab('tabMaster')" id="navMaster" class="tab-btn admin-only px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          Master Data &amp; Akun
+        </button>
+        <button onclick="switchTab('tabHelp')" id="navHelp" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+          Help &amp; Petunjuk
+        </button>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <div class="bg-white border-b border-slate-200 px-4 md:px-8 flex gap-1 overflow-x-auto">
-      <button onclick="switchTab('tabKasirJual')" id="navKasirJual" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">
-        1. Kasir Penjualan
-      </button>
-      <button onclick="switchTab('tabKasirTambah')" id="navKasirTambah" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        2. Kasir Tambah Voucher
-      </button>
-      <button onclick="switchTab('tabRiwayat')" id="navRiwayat" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        3. Riwayat Transaksi
-      </button>
-      <button onclick="switchTab('tabLaporan')" id="navLaporan" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        4. Laporan Transaksi
-      </button>
-      <button onclick="switchTab('tabMaster')" id="navMaster" class="admin-only tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        5. Master Data &amp; Akun (Admin)
-      </button>
-      <button onclick="switchTab('tabHelp')" id="navHelp" class="tab-btn py-3 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">
-        6. Help &amp; Petunjuk
-      </button>
+    <div id="loadingBar" class="hidden bg-blue-600 text-white text-xs text-center py-1.5 font-medium">
+      Menyinkronkan data dengan Google Sheets...
     </div>
 
-    <div id="loadingBar" class="hidden bg-amber-100 text-amber-800 text-xs font-semibold text-center py-2">
-      Menyinkronkan transaksi dengan Google Sheets...
-    </div>
-
-    <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
       <!-- ==================== TAB 1: KASIR PENJUALAN ==================== -->
       <section id="tabKasirJual" class="tab-content space-y-6">
@@ -102,7 +105,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div class="flex flex-wrap items-center gap-2">
                   <div>
-                    <span class="text-[11px] uppercase font-bold text-slate-400 block">ID Transaksi Penjualan</span>
+                    <span class="text-[11px] uppercase font-bold text-slate-400 block">ID Transaksi Aktif</span>
                     <span id="jualIdDisplay" class="font-struk text-sm font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded border border-blue-200">-</span>
                   </div>
                   <span id="jualStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Belum Disimpan</span>
@@ -112,7 +115,7 @@
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Server</label>
                   <select id="jualServer" onchange="onChangeServerJual()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-semibold"></select>
@@ -127,18 +130,14 @@
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Periode Tagihan</label>
                   <input type="month" id="jualPeriode" onchange="onChangePeriodeJual()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-semibold" />
                 </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Piutang Terdaftar Agen</label>
-                  <div id="jualPiutangTerdaftar" class="w-full px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 font-bold text-sm">Rp 0</div>
-                </div>
               </div>
 
-              <form id="formAddItemJual" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-lg border border-slate-200">
-                <div id="jualEditBanner" class="sm:col-span-12 hidden items-center justify-between bg-amber-50 border border-amber-300 px-3 py-2 rounded-lg">
-                  <span class="text-xs font-semibold text-amber-900">Mode Edit Baris Penjualan — Ubah data lalu klik <strong>Simpan Perubahan Baris</strong>.</span>
+              <form id="formAddItemJual" class="grid grid-cols-2 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+                <div id="jualEditBanner" class="col-span-2 sm:col-span-12 hidden items-center justify-between bg-amber-50 border border-amber-300 px-3 py-2 rounded-lg">
+                  <span class="text-xs font-semibold text-amber-900">Mode Edit Baris — Ubah Sisa/Retur lalu klik <strong>Simpan Perubahan Baris</strong>.</span>
                   <button type="button" onclick="batalEditItemJual()" class="text-xs font-bold text-amber-800 hover:underline">Batal Edit</button>
                 </div>
-                <div class="sm:col-span-5">
+                <div class="col-span-2 sm:col-span-5">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang (Paket &amp; Harga)</label>
                   <select id="jualPaket" onchange="onSelectPaketJual()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
                 </div>
@@ -152,12 +151,12 @@
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Retur (Rusak)</label>
-                  <input type="number" id="jualRetur" min="0" value="0" required class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" oninput="previewItemJual()" />
+                  <input type="number" id="jualRetur" min="0" value="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" oninput="previewItemJual()" />
                 </div>
-                <div class="sm:col-span-7 text-xs text-slate-600">
-                  Terjual: <strong id="jualPrevQty" class="text-blue-600">0 pcs</strong> &bull; Subtotal: <strong id="jualPrevSub" class="text-emerald-600">Rp 0</strong>
+                <div class="col-span-2 sm:col-span-7 text-xs text-slate-600">
+                  Estimasi Laku: <strong id="jualPrevQty" class="text-blue-700">0 pcs</strong> &bull; Subtotal: <strong id="jualPrevSub" class="text-emerald-700">Rp 0</strong>
                 </div>
-                <div class="sm:col-span-5">
+                <div class="col-span-2 sm:col-span-5">
                   <button type="submit" id="btnSubmitItemJual" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-3 rounded-lg text-xs transition">
                     + Tambah ke Daftar Transaksi
                   </button>
@@ -168,11 +167,11 @@
                 <table class="w-full text-left text-xs">
                   <thead class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase">
                     <tr>
-                      <th class="px-3 py-2">Paket Voucher</th>
+                      <th class="px-3 py-2">Paket</th>
                       <th class="px-3 py-2 text-right">Harga</th>
                       <th class="px-3 py-2 text-right">Stok</th>
                       <th class="px-3 py-2 text-right">Sisa</th>
-                      <th class="px-3 py-2 text-right">Rtr</th>
+                      <th class="px-3 py-2 text-right">Retur</th>
                       <th class="px-3 py-2 text-right">Laku</th>
                       <th class="px-3 py-2 text-right">Subtotal</th>
                       <th class="px-3 py-2 text-center">Aksi</th>
@@ -183,6 +182,11 @@
               </div>
 
               <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-600 font-medium">Piutang Terdaftar Agen (Otomatis dari Sistem):</span>
+                  <strong id="jualPiutangTerdaftar" class="text-sm text-rose-600">Rp 0</strong>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div class="bg-white p-3 rounded-lg border border-slate-200">
                     <span class="text-slate-500 block">Voucher Terjual</span>
@@ -190,7 +194,7 @@
                   </div>
                   <div class="bg-white p-3 rounded-lg border border-slate-200">
                     <span class="text-slate-500 block">Piutang Lama</span>
-                    <strong id="sumPiutangLama" class="text-sm text-amber-700">Rp 0</strong>
+                    <strong id="sumPiutangLama" class="text-sm text-rose-600">Rp 0</strong>
                   </div>
                   <div class="bg-white p-3 rounded-lg border border-blue-200">
                     <span class="text-slate-500 block">Total Tagihan</span>
@@ -454,27 +458,37 @@
                   <thead>
                     <tr class="border-b border-slate-300 text-left">
                       <th class="py-1">Item</th>
-                      <th class="py-1 text-right">Sisa Lama</th>
-                      <th class="py-1 text-right">Baru</th>
-                      <th class="py-1 text-right">Jumlah</th>
+                      <th class="py-1 text-right">Voucher Lama</th>
+                      <th class="py-1 text-right">Voucher Baru</th>
+                      <th class="py-1 text-right">Total Stok</th>
                     </tr>
                   </thead>
                   <tbody id="strukTmbItems" class="divide-y divide-slate-200"></tbody>
                 </table>
               </div>
 
-              <div class="flex justify-between items-center text-sm font-bold pt-2">
-                <span>TOTAL STOK VOUCHER</span>
-                <span id="strukTmbTotalQty">0 pcs</span>
-              </div>
-              <div class="flex justify-between items-center text-xs font-semibold text-slate-600 pt-1">
-                <span>NILAI STOK</span>
-                <span id="strukTmbTotalRp">Rp 0</span>
+              <div class="space-y-1 text-[11px] pt-1">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Total Voucher Lama :</span>
+                  <span id="strukTmbTotalLama" class="font-semibold">0 pcs</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">Total Voucher Baru :</span>
+                  <span id="strukTmbTotalBaru" class="font-semibold text-indigo-700">0 pcs</span>
+                </div>
+                <div class="flex justify-between items-center text-sm font-bold border-t border-slate-300 pt-1.5 mt-1">
+                  <span>TOTAL STOK DI AGEN</span>
+                  <span id="strukTmbTotalQty">0 pcs</span>
+                </div>
+                <div class="flex justify-between items-center text-xs font-semibold text-slate-600 pt-0.5">
+                  <span>NILAI STOK DIPEGAN</span>
+                  <span id="strukTmbTotalRp">Rp 0</span>
+                </div>
               </div>
 
               <div class="text-center border-t border-dashed border-slate-400 mt-4 pt-3 text-[10px] text-slate-500">
                 <p>Voucher telah diserahkan dan dicatat ke sistem.</p>
-                <p>Harap periksa kembali jumlah &amp; paket voucher.</p>
+                <p>Menampilkan voucher lama bernilai &amp; penambahan baru.</p>
               </div>
             </div>
           </div>
@@ -542,12 +556,11 @@
 
       <!-- ==================== TAB 4: LAPORAN TRANSAKSI ==================== -->
       <section id="tabLaporan" class="tab-content hidden space-y-6">
-        <!-- Filter Laporan -->
         <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-4">
           <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-3">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Laporan Transaksi Penjualan &amp; Penambahan Voucher</h2>
-              <p class="text-xs text-slate-500">Pengelompokkan berdasarkan Bulan, Server, dan Agen sesuai hak akses server login.</p>
+              <h2 class="text-base font-bold text-slate-900">Laporan Transaksi Penjualan, Penambahan &amp; Stok Agen</h2>
+              <p class="text-xs text-slate-500">Pengelompokkan berdasarkan Bulan, Server, Agen, dan Tanggal sesuai hak akses server login.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <input type="month" id="lapFilterPeriode" onchange="renderLaporanTransaksi()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold" />
@@ -558,7 +571,6 @@
             </div>
           </div>
 
-          <!-- Ringkasan Penjualan -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
               <span class="text-xs font-semibold text-blue-700 block">Voucher Terjual (Periode)</span>
@@ -575,13 +587,10 @@
           </div>
         </div>
 
-        <!-- 4A. Laporan Penjualan (Per Bulan, Server & Agen) -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">A. Laporan Transaksi Penjualan (Per Bulan, Server &amp; Agen)</h3>
-              <p class="text-xs text-slate-500">Rekap transaksi penjualan dan total per server.</p>
-            </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">A. Laporan Transaksi Penjualan (Per Bulan, Server &amp; Agen)</h3>
+            <p class="text-xs text-slate-500">Menampilkan rincian nama voucher yang terjual per transaksi/agen, total penjualan berdasarkan nama voucher, dan total per server.</p>
           </div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-lg">
@@ -592,6 +601,7 @@
                   <th class="px-3 py-2.5">Server</th>
                   <th class="px-3 py-2.5">Agen</th>
                   <th class="px-3 py-2.5">ID Transaksi</th>
+                  <th class="px-3 py-2.5">Rincian Voucher Terjual</th>
                   <th class="px-3 py-2.5 text-right">Voucher Terjual</th>
                   <th class="px-3 py-2.5 text-right">Dibayarkan</th>
                   <th class="px-3 py-2.5 text-right">Piutang</th>
@@ -599,6 +609,23 @@
               </thead>
               <tbody id="tbodyLaporanJual" class="divide-y"></tbody>
             </table>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Total Penjualan Voucher Berdasarkan Nama Voucher</h4>
+            <div class="overflow-x-auto border border-slate-200 rounded-lg">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-700 border-b border-slate-200 uppercase">
+                  <tr>
+                    <th class="px-3 py-2">Nama Voucher</th>
+                    <th class="px-3 py-2 text-right">Nominal</th>
+                    <th class="px-3 py-2 text-right">Total Terjual (Pcs)</th>
+                    <th class="px-3 py-2 text-right">Total Penjualan (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTotalJualPerVoucher" class="divide-y"></tbody>
+              </table>
+            </div>
           </div>
 
           <div>
@@ -620,12 +647,16 @@
           </div>
         </div>
 
-        <!-- 4B. Laporan Penambahan Voucher (Rincian Voucher Lama & Baru + Total per Server) -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-3">
             <div>
-              <h3 class="text-sm font-bold text-slate-900">B. Laporan Penambahan Voucher (Rincian Voucher Lama &amp; Baru per Server)</h3>
-              <p class="text-xs text-slate-500">Menampilkan rincian jenis voucher lama dan voucher baru per bulan, server, dan agen, serta total masing-masing per server.</p>
+              <h3 class="text-sm font-bold text-slate-900">B. Laporan Penambahan Voucher (Transaksi Tambah Voucher)</h3>
+              <p class="text-xs text-slate-500">Menampilkan transaksi penambahan voucher (voucher lama, voucher baru, dan total stok transaksi) serta dapat difilter per tanggal.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="lapFilterTanggal" class="text-xs font-semibold text-slate-600">Tanggal:</label>
+              <input type="date" id="lapFilterTanggal" onchange="renderLaporanTransaksi()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold" />
+              <button type="button" onclick="resetFilterTanggalTambah()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-slate-50 hover:bg-slate-100 font-semibold">Semua Tanggal</button>
             </div>
           </div>
 
@@ -633,6 +664,7 @@
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase">
                 <tr>
+                  <th class="px-3 py-2.5">Tanggal</th>
                   <th class="px-3 py-2.5">Bulan</th>
                   <th class="px-3 py-2.5">Server</th>
                   <th class="px-3 py-2.5">Agen</th>
@@ -647,7 +679,7 @@
           </div>
 
           <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">Total Masing-Masing per Server (Voucher Lama, Voucher Baru &amp; Total Stok)</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">Total Penambahan Masing-Masing per Server</h4>
             <div class="overflow-x-auto border border-indigo-200 rounded-lg">
               <table class="w-full text-left text-xs">
                 <thead class="bg-indigo-50 text-indigo-900 border-b border-indigo-200 uppercase">
@@ -656,11 +688,51 @@
                     <th class="px-3 py-2">Rincian Jenis Voucher</th>
                     <th class="px-3 py-2 text-right">Total Voucher Lama (pcs)</th>
                     <th class="px-3 py-2 text-right">Total Voucher Baru (pcs)</th>
-                    <th class="px-3 py-2 text-right">Total Stok Akhir (pcs)</th>
+                    <th class="px-3 py-2 text-right">Total Stok Transaksi (pcs)</th>
                     <th class="px-3 py-2 text-right">Total Nominal Stok</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyTotalTambahPerServer" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">C. Laporan Stok Voucher Aktif di Agen (Data Sheet <code>Stok_Agen</code>)</h3>
+            <p class="text-xs text-slate-500">Menampilkan sisa stok aktif aktual masing-masing agen berdasarkan data tab <code>Stok_Agen</code> di Google Sheet.</p>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase">
+                <tr>
+                  <th class="px-3 py-2.5">Server</th>
+                  <th class="px-3 py-2.5">Agen</th>
+                  <th class="px-3 py-2.5">Nama Voucher</th>
+                  <th class="px-3 py-2.5 text-right">Nominal</th>
+                  <th class="px-3 py-2.5 text-right">Stok Aktif (pcs)</th>
+                  <th class="px-3 py-2.5 text-right">Nilai Stok Aktif</th>
+                  <th class="px-3 py-2.5">Update Terakhir</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLaporanStokAgen" class="divide-y"></tbody>
+            </table>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">Total Stok Aktif di Agen per Server</h4>
+            <div class="overflow-x-auto border border-emerald-200 rounded-lg">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-emerald-50 text-emerald-900 border-b border-emerald-200 uppercase">
+                  <tr>
+                    <th class="px-3 py-2">Server</th>
+                    <th class="px-3 py-2 text-right">Total Stok Aktif (pcs)</th>
+                    <th class="px-3 py-2 text-right">Total Nilai Stok Aktif (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTotalStokAgenPerServer" class="divide-y"></tbody>
               </table>
             </div>
           </div>
@@ -670,15 +742,13 @@
       <!-- ==================== TAB 5: MASTER DATA & AKUN (ADMIN) ==================== -->
       <section id="tabMaster" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-          <!-- 1. Kelola Server -->
           <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-bold text-slate-800">1. Kelola Nama Server</h2>
               <span class="text-[11px] font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">Pengelompokkan Agen &amp; Staf</span>
             </div>
             <form id="formAddServer" class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="newNamaServer" required placeholder="Nama Server (mis: SRV-TALAWANG)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input type="text" id="newNamaServer" required placeholder="Nama Server (mis: Balinga)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               <input type="text" id="newKetServer" placeholder="Keterangan / Lokasi (opsional)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-sm">Tambah</button>
             </form>
@@ -696,7 +766,6 @@
             </div>
           </div>
 
-          <!-- 2. Kelola Agen -->
           <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-bold text-slate-800">2. Kelola Data Agen (Pelanggan)</h2>
@@ -728,7 +797,6 @@
             </div>
           </div>
 
-          <!-- 3. Kelola Paket Voucher -->
           <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-base font-bold text-slate-800">3. Kelola Paket Voucher &amp; Nominal</h2>
@@ -756,7 +824,6 @@
             </div>
           </div>
 
-          <!-- 4. Kelola Akun & Hak Akses Server -->
           <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
             <div>
               <h2 class="text-base font-bold text-slate-800">4. Kelola Akun &amp; Hak Akses Server</h2>
@@ -769,7 +836,7 @@
                 <option value="staf">Staf (Dibatasi Server)</option>
                 <option value="admin">Admin (Akses Penuh)</option>
               </select>
-              <input type="text" id="newServerAkses" placeholder="Server Staf (mis: SRV-A atau SRV-A, SRV-B)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+              <input type="text" id="newServerAkses" placeholder="Server Staf (mis: Balinga atau Balinga, Galangan)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm" />
               <div class="sm:col-span-2">
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-lg text-sm transition">
                   Simpan / Update Akun &amp; Hak Server
@@ -790,27 +857,116 @@
               </table>
             </div>
           </div>
-
         </div>
       </section>
 
       <!-- ==================== TAB 6: HELP & PETUNJUK ==================== -->
       <section id="tabHelp" class="tab-content hidden space-y-6">
-        <div class="max-w-4xl mx-auto space-y-6">
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg font-bold text-slate-900">Kasir &amp; Manajemen Agen Voucher</h2>
-              <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">Versi 1.8</span>
+        <div class="max-w-5xl mx-auto space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-lg font-bold text-slate-900">Panduan Lengkap Kasir &amp; Manajemen Agen Voucher</h2>
+                <span class="text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">Versi 1.8.5</span>
+              </div>
+              </div>
+
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 shrink-0 space-y-2">
+              <p class="text-xs font-medium text-slate-600">
+                Bantuan & dukungan teknis: <strong class="text-slate-900">Nurdin</strong>
+              </p>
+              <a href="https://wa.me/6281352799981" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-xs shadow transition w-full">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>WhatsApp: 0813 5279 9981</span>
+              </a>
             </div>
-            <p class="text-sm text-slate-600 mt-2">
-              <strong>Pembaharuan v1.8:</strong> Penambahan pengelompokkan <strong>Server</strong> untuk agen, pembatasan akses server khusus akun <strong>Staf</strong>, pemisahan <strong>Riwayat Transaksi</strong> (Tab 3) dan <strong>Laporan Transaksi</strong> (Tab 4) dengan rincian voucher lama &amp; baru serta rekap total per server.
-            </p>
+          </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 space-y-1">
+                <div class="font-bold text-blue-900">Pembaharuan v1.8.5 (Terbaru)</div>
+                <p class="text-blue-950/85 leading-relaxed">
+                  Daftar item pada <strong>Tanda Terima Voucher</strong> (Kasir Tambah Voucher) disaring agar hanya menampilkan paket yang memiliki nilai <strong>Voucher Lama (&gt; 0)</strong> atau penambahan <strong>Voucher Baru (&gt; 0)</strong>, sehingga item bernilai 0 tidak memenuhi struk.
+                </p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                <div class="font-bold text-slate-800">Pembaruan Sebelumnya (v1.7 &amp; v1.8.x)</div>
+                <ul class="list-disc list-inside text-slate-600 space-y-0.5 leading-relaxed">
+                  <li>Multi-server &amp; pembatasan hak akses server per akun Staf.</li>
+                  <li>Format ribuan otomatis pada input pembayaran &amp; edit baris keranjang.</li>
+                  <li>Konfirmasi simpan sebelum cetak struk PNG/JPG dan kirim ringkasan ke WA.</li>
+                  <li>Rekap laporan penjualan, penambahan voucher, dan stok aktif per server.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">1. Kasir Penjualan &amp; Penagihan</h3>
+              <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Pilih <strong>Server</strong>, <strong>Pelanggan (Nama Agen)</strong>, dan <strong>Periode Tagihan</strong>.</li>
+                <li>Pilih paket voucher, lalu masukkan <strong>Sisa Fisik</strong> dan <strong>Retur (Rusak)</strong>. Sistem menghitung otomatis jumlah laku dan subtotal.</li>
+                <li>Klik <strong>+ Tambah ke Daftar Transaksi</strong> (gunakan tombol <em>Edit</em> atau <em>Hapus</em> bila perlu mengubah baris).</li>
+                <li>Isi <strong>Jumlah yang Dibayarkan (Rp)</strong> untuk melihat otomatis perhitungan <strong>Piutang / Kurang Bayar</strong>.</li>
+                <li>Klik <strong>Simpan ke Google Sheet</strong>, lalu cetak struk (PNG/JPG) atau kirim ringkasan via WhatsApp.</li>
+              </ol>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">2. Kasir Tambah Voucher &amp; Tanda Terima</h3>
+              <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li>Pilih <strong>Server</strong>, <strong>Pelanggan (Nama Agen)</strong>, dan <strong>Periode</strong>.</li>
+                <li>Pilih paket voucher, periksa <strong>Sisa Voucher Lama</strong>, lalu isi <strong>Tambah Voucher Baru</strong>.</li>
+                <li>Tambahkan item ke daftar transaksi dan klik <strong>Simpan ke Google Sheet</strong> agar stok aktif agen terbarui.</li>
+                <li>Pada <strong>Tanda Terima Voucher</strong>, hanya paket yang memiliki Voucher Lama bernilai atau penambahan Voucher Baru yang ditampilkan.</li>
+                <li>Cetak tanda terima sebagai gambar atau kirim rekap stok ke nomor WA agen.</li>
+              </ol>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">3. Riwayat &amp; Laporan Transaksi</h3>
+              <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li><strong>Riwayat Transaksi:</strong> Memuat ulang transaksi penjualan atau tambah voucher ke kasir untuk dicetak ulang, serta hapus batch transaksi (khusus Admin).</li>
+                <li><strong>Laporan Penjualan:</strong> Menampilkan transaksi per bulan, server, dan agen, lengkap dengan rekap per nama voucher dan per server.</li>
+                <li><strong>Laporan Penambahan &amp; Stok Agen:</strong> Memantau riwayat penambahan voucher (dapat difilter per tanggal) serta sisa stok aktif aktual di sheet <code>Stok_Agen</code>.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-3">
+              <h3 class="text-sm font-bold text-slate-900">4. Master Data, Akun &amp; Catatan Update Selanjutnya</h3>
+              <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                <li><strong>Master Data (Admin):</strong> Kelola daftar Server, Agen &amp; No. WA, Paket Voucher &amp; Nominal, serta akun Staf/Admin dan hak akses server (<code>ALL</code> atau nama server dipisah koma).</li>
+                <li><strong>Rencana Update Selanjutnya:</strong> Penambahan filter rentang tanggal pada laporan penjualan, ekspor rekap laporan ke CSV/Excel, serta pencatatan riwayat pembayaran/cicilan piutang terpisah bila diperlukan.</li>
+              </ul>
+            </div>
+          </div>
+
+       <!-- Catatan pembuat -->
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-5 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-red-400">WARNING</h3>
+              
+            </div>
+            <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
+              <li>DILARANG MENGGUNAKAN APLIKASI INI TANPA IZIN, PENGGUNAAN SECARA ILEGAL DAPAT MENYEBABKAN DATABASE TERHAPUS DAN DICABUT PASSWORD LOGIN.</li>
+            </ul>
+          </div>
+
+            </div>
           </div>
         </div>
+
+     
       </section>
 
     </main>
   </div>
+
 
   <!-- ==================== MODAL KONFIRMASI SEBELUM CETAK ==================== -->
   <div id="modalKonfirmasiCetak" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -917,6 +1073,29 @@
       return getPeriodeSekarang();
     }
 
+    function normalizeTanggalISO(raw) {
+      if (!raw) return "";
+      if (raw instanceof Date && !isNaN(raw.getTime())) {
+        return `${raw.getFullYear()}-${String(raw.getMonth() + 1).padStart(2, "0")}-${String(raw.getDate()).padStart(2, "0")}`;
+      }
+      const s = String(raw).replace(/^'/, "").trim();
+      const mDMY = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (mDMY) {
+        return `${mDMY[3]}-${String(mDMY[2]).padStart(2, "0")}-${String(mDMY[1]).padStart(2, "0")}`;
+      }
+      const mYMD = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (mYMD) {
+        return `${mYMD[1]}-${String(mYMD[2]).padStart(2, "0")}-${String(mYMD[3]).padStart(2, "0")}`;
+      }
+      return "";
+    }
+
+    function formatTanggalTampil(raw) {
+      if (!raw) return "-";
+      const s = String(raw).replace(/^'/, "").trim();
+      return s || "-";
+    }
+
     function formatPeriodeLabel(ym) {
       const norm = normalizePeriodeValue(ym);
       const [thn, bln] = norm.split("-");
@@ -937,7 +1116,6 @@
              " " + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
-    // ==================== HAK AKSES SERVER ====================
     function isAdminUser() {
       return currentUser && String(currentUser.role || "").toLowerCase() === "admin";
     }
@@ -976,7 +1154,7 @@
     }
 
     function getServerOfAgen(namaAgen) {
-      const found = (db.agen || []).find(a => String(a.Nama_Agen || "").trim() === String(namaAgen || "").trim());
+      const found = (db.agen || []).find(a => String(a.Nama_Agen || "").trim().toLowerCase() === String(namaAgen || "").trim().toLowerCase());
       return found ? String(found.Server || "").trim() : "";
     }
 
@@ -1014,7 +1192,6 @@
         : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
     }
 
-    // ==================== LOGIN & NAVIGASI ====================
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("loginUser").value.trim();
@@ -1050,6 +1227,7 @@
           document.getElementById("jualPeriode").value = periodeAktif;
           document.getElementById("tmbPeriode").value = periodeAktif;
           document.getElementById("lapFilterPeriode").value = periodeAktif;
+          document.getElementById("lapFilterTanggal").value = "";
           document.getElementById("riwayatFilterPeriode").value = "";
 
           await loadAllData();
@@ -1102,7 +1280,6 @@
       }
     }
 
-    // ==================== LOAD DATA ====================
     async function loadAllData() {
       document.getElementById("loadingBar").classList.remove("hidden");
       try {
@@ -1170,8 +1347,7 @@
       if (includeAllOption) {
         el.add(new Option(allLabel, "ALL"));
       } else if (isAdminUser() || allowed.length !== 1) {
-        const ph = new Option("-- Pilih Server --", "");
-        el.add(ph);
+        el.add(new Option("-- Pilih Server --", ""));
       }
 
       allowed.forEach(srv => {
@@ -1264,8 +1440,8 @@
     function getStokAktifAgen(namaAgen, namaVoucher, nominal) {
       if (!namaAgen) return 0;
       const s = db.stokAgen.find(x =>
-        String(x.Nama_Agen).trim() === namaAgen &&
-        String(x.Nama_Voucher).trim() === namaVoucher &&
+        String(x.Nama_Agen).trim().toLowerCase() === String(namaAgen).trim().toLowerCase() &&
+        String(x.Nama_Voucher).trim().toLowerCase() === String(namaVoucher).trim().toLowerCase() &&
         Number(x.Nominal) === Number(nominal)
       );
       return s ? (Number(s.Stok_Aktif) || 0) : 0;
@@ -1273,11 +1449,10 @@
 
     function getPiutangTerdaftarAgen(namaAgen) {
       if (!namaAgen) return 0;
-      const p = db.piutangAgen.find(x => String(x.Nama_Agen).trim() === namaAgen);
+      const p = db.piutangAgen.find(x => String(x.Nama_Agen).trim().toLowerCase() === namaAgen.toLowerCase());
       return p ? (Number(p.Sisa_Piutang) || 0) : 0;
     }
 
-    // ==================== TAB 1: KASIR PENJUALAN ====================
     function batalEditItemJual() {
       editingJualIndex = null;
       const banner = document.getElementById("jualEditBanner");
@@ -1433,7 +1608,7 @@
       const agen = document.getElementById("jualAgen").value;
       const vObj = db.voucher[document.getElementById("jualPaket").value];
       if (!srv) return alert("Silakan pilih server terlebih dahulu.");
-      if (!isServerAllowed(srv)) return alert("Anda tidak memiliki akses ke server ini.");
+      if (!isServerAllowed(srv)) return alert("Anda tidak memiliki hak akses ke server ini.");
       if (!agen) return alert("Silakan pilih pelanggan (agen) terlebih dahulu.");
       if (!vObj) return alert("Pilih paket voucher.");
 
@@ -1622,7 +1797,6 @@
       }
     }
 
-    // ==================== TAB 2: KASIR TAMBAH VOUCHER ====================
     function batalEditItemTambah() {
       editingTambahIndex = null;
       const banner = document.getElementById("tmbEditBanner");
@@ -1797,6 +1971,73 @@
       updateStatusBadges();
     }
 
+    function getStrukTambahRowsBernilai() {
+      const agenAktif = trxTambah.agen || document.getElementById("tmbAgen").value || "";
+      const seenKeys = new Set();
+      const rows = [];
+
+      (db.voucher || []).forEach(v => {
+        const namaV = String(v.Nama_Voucher || "").trim();
+        const nom = Number(v.Nominal) || 0;
+        const key = `${namaV.toLowerCase()}__${nom}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+
+        const matchedTrx = (trxTambah.items || []).find(it =>
+          String(it.nama_voucher || "").trim().toLowerCase() === namaV.toLowerCase() &&
+          (Number(it.nominal) || 0) === nom
+        );
+
+        const voucherLama = matchedTrx
+          ? (Number(matchedTrx.sisa_lama) || 0)
+          : (agenAktif ? getStokAktifAgen(agenAktif, namaV, nom) : 0);
+        const voucherBaru = matchedTrx ? (Number(matchedTrx.tambah_qty) || 0) : 0;
+
+        if (voucherLama <= 0 && voucherBaru <= 0) return;
+
+        rows.push({
+          nama_voucher: namaV,
+          nominal: nom,
+          voucher_lama: voucherLama,
+          voucher_baru: voucherBaru,
+          total_stok: voucherLama + voucherBaru,
+          diTambah: voucherBaru > 0
+        });
+      });
+
+      (trxTambah.items || []).forEach(it => {
+        const namaV = String(it.nama_voucher || "").trim();
+        const nom = Number(it.nominal) || 0;
+        const key = `${namaV.toLowerCase()}__${nom}`;
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+
+        const voucherLama = Number(it.sisa_lama) || 0;
+        const voucherBaru = Number(it.tambah_qty) || 0;
+        if (voucherLama <= 0 && voucherBaru <= 0) return;
+
+        rows.push({
+          nama_voucher: namaV,
+          nominal: nom,
+          voucher_lama: voucherLama,
+          voucher_baru: voucherBaru,
+          total_stok: voucherLama + voucherBaru,
+          diTambah: voucherBaru > 0
+        });
+      });
+
+      return rows;
+    }
+
+    function hitungRingkasanTambah() {
+      const rows = getStrukTambahRowsBernilai();
+      const totalLama = rows.reduce((s, r) => s + r.voucher_lama, 0);
+      const totalBaru = rows.reduce((s, r) => s + r.voucher_baru, 0);
+      const totalQty = rows.reduce((s, r) => s + r.total_stok, 0);
+      const totalRp = rows.reduce((s, r) => s + (r.total_stok * r.nominal), 0);
+      return { totalLama, totalBaru, totalQty, totalRp };
+    }
+
     function renderKeranjangTambah() {
       const tbody = document.getElementById("tbodyKeranjangTambah");
       const strukItems = document.getElementById("strukTmbItems");
@@ -1812,44 +2053,55 @@
       document.getElementById("strukTmbWa").textContent = agenObj ? agenObj.No_WA : "-";
       document.getElementById("strukTmbWaktu").textContent = getWaktuSekarang();
 
-      let totalQty = 0;
-      let totalRp = 0;
-
       if (trxTambah.items.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="px-3 py-4 text-center text-slate-400">Daftar penambahan voucher masih kosong.</td></tr>`;
       } else {
         trxTambah.items.forEach((item, idx) => {
           const isEditing = editingTambahIndex === idx;
-          totalQty += item.total_stok;
-          totalRp += item.total_stok * item.nominal;
+          const sisaLama = Number(item.sisa_lama) || 0;
+          const tambahQty = Number(item.tambah_qty) || 0;
+          const totalStok = Number(item.total_stok) || (sisaLama + tambahQty);
+
           tbody.innerHTML += `
             <tr class="${isEditing ? 'bg-amber-50' : ''}">
               <td class="px-3 py-2 font-semibold">${item.nama_voucher}</td>
               <td class="px-3 py-2 text-right">${formatRupiah(item.nominal)}</td>
-              <td class="px-3 py-2 text-right">${item.sisa_lama}</td>
-              <td class="px-3 py-2 text-right font-bold text-indigo-600">+${item.tambah_qty}</td>
-              <td class="px-3 py-2 text-right font-bold">${item.total_stok}</td>
+              <td class="px-3 py-2 text-right">${sisaLama}</td>
+              <td class="px-3 py-2 text-right font-bold text-indigo-600">+${tambahQty}</td>
+              <td class="px-3 py-2 text-right font-bold">${totalStok}</td>
               <td class="px-3 py-2 text-center whitespace-nowrap space-x-2">
                 <button type="button" onclick="editItemKeranjangTambah(${idx})" class="text-amber-600 hover:underline font-semibold">Edit</button>
                 <button type="button" onclick="hapusItemKeranjangTambah(${idx})" class="text-red-500 hover:underline font-semibold">Hapus</button>
               </td>
             </tr>
           `;
+        });
+      }
 
+      const strukRows = getStrukTambahRowsBernilai();
+      if (strukRows.length === 0) {
+        strukItems.innerHTML = `<tr><td colspan="4" class="py-2 text-center text-slate-400">Tidak ada voucher lama atau penambahan baru bernilai.</td></tr>`;
+      } else {
+        strukRows.forEach(r => {
+          const baruText = r.diTambah ? `+${r.voucher_baru}` : `0`;
+          const baruClass = r.diTambah ? `text-indigo-700 font-bold` : `text-slate-500 font-normal`;
           strukItems.innerHTML += `
             <tr>
               <td class="py-1.5">
-                <div class="font-bold">${item.nama_voucher}</div>
-                <div class="text-[10px] text-slate-500">@${formatRupiah(item.nominal)}</div>
+                <div class="font-bold">${r.nama_voucher}</div>
+                <div class="text-[10px] text-slate-500">@${formatRupiah(r.nominal)}</div>
               </td>
-              <td class="py-1.5 text-right">${item.sisa_lama}</td>
-              <td class="py-1.5 text-right text-indigo-700 font-semibold">+${item.tambah_qty}</td>
-              <td class="py-1.5 text-right font-bold">${item.total_stok}</td>
+              <td class="py-1.5 text-right">${r.voucher_lama}</td>
+              <td class="py-1.5 text-right ${baruClass}">${baruText}</td>
+              <td class="py-1.5 text-right font-bold">${r.total_stok}</td>
             </tr>
           `;
         });
       }
 
+      const { totalLama, totalBaru, totalQty, totalRp } = hitungRingkasanTambah();
+      document.getElementById("strukTmbTotalLama").textContent = `${totalLama} pcs`;
+      document.getElementById("strukTmbTotalBaru").textContent = `${totalBaru} pcs`;
       document.getElementById("strukTmbTotalQty").textContent = `${totalQty} pcs`;
       document.getElementById("strukTmbTotalRp").textContent = formatRupiah(totalRp);
     }
@@ -1901,7 +2153,6 @@
       }
     }
 
-    // ==================== CETAK & KONFIRMASI ====================
     function renderModalState() {
       const { tipe } = pendingCetak;
       const isSaved = tipe === "JUAL" ? trxJual.saved : trxTambah.saved;
@@ -2001,17 +2252,18 @@
           if (!agenObj || !agenObj.No_WA) return alert("Nomor WA agen belum terdaftar.");
           let wa = String(agenObj.No_WA).replace(/[^0-9]/g, "");
           if (wa.startsWith("0")) wa = "62" + wa.slice(1);
-          const totalQty = trxTambah.items.reduce((s, i) => s + i.total_stok, 0);
+          const { totalLama, totalBaru, totalQty } = hitungRingkasanTambah();
           const pesan = encodeURIComponent(
             `Halo *${trxTambah.agen}*,\nTanda Terima Penambahan Voucher (*${trxTambah.id}*)\nServer: *${trxTambah.server || "-"}*\nPeriode: *${formatPeriodeLabel(trxTambah.periode)}*\nWaktu: *${getWaktuSekarang()}*\n\n` +
-            `Total Stok Akumulasi: *${totalQty} pcs*`
+            `Total Voucher Lama: *${totalLama} pcs*\n` +
+            `Total Voucher Baru: *${totalBaru} pcs*\n` +
+            `Total Stok Dipegang Agen: *${totalQty} pcs*`
           );
           window.open(`https://wa.me/${wa}?text=${pesan}`, "_blank");
         }
       }
     }
 
-    // ==================== KELOMPOK DATA & RIWAYAT (TAB 3) ====================
     function kelompokkanPenjualan() {
       const mapJual = {};
       db.transaksi.forEach(t => {
@@ -2024,6 +2276,8 @@
           mapJual[key] = {
             id: key,
             periode: normalizePeriodeValue(t.Periode),
+            tanggal: formatTanggalTampil(t.Tanggal),
+            tanggalISO: normalizeTanggalISO(t.Tanggal),
             server: srv,
             agen: agenNama,
             voucherTerjual: 0,
@@ -2062,6 +2316,8 @@
           mapTmb[key] = {
             id: key,
             periode: normalizePeriodeValue(m.Periode),
+            tanggal: formatTanggalTampil(m.Tanggal),
+            tanggalISO: normalizeTanggalISO(m.Tanggal),
             server: srv,
             agen: agenNama,
             totalQty: 0,
@@ -2202,18 +2458,22 @@
       await loadAllData();
     }
 
-    // ==================== TAB 4: LAPORAN TRANSAKSI ====================
+    function resetFilterTanggalTambah() {
+      document.getElementById("lapFilterTanggal").value = "";
+      renderLaporanTransaksi();
+    }
+
     function renderLaporanTransaksi() {
       const periodeFilter = document.getElementById("lapFilterPeriode").value;
       const serverFilter = document.getElementById("lapFilterServer").value || "ALL";
       const agenFilter = document.getElementById("lapFilterAgen").value || "ALL";
+      const tanggalFilter = document.getElementById("lapFilterTanggal").value || "";
 
-      // 1. Penjualan
       const allJual = kelompokkanPenjualan();
       const filteredJual = allJual.filter(g => {
         const matchPeriode = !periodeFilter || g.periode === periodeFilter;
         const matchServer = serverFilter === "ALL" || g.server === serverFilter;
-        const matchAgen = agenFilter === "ALL" || g.agen === agenFilter;
+        const matchAgen = agenFilter === "ALL" || g.agen.toLowerCase() === agenFilter.toLowerCase();
         return matchPeriode && matchServer && matchAgen;
       });
 
@@ -2237,20 +2497,53 @@
 
       const tbodyJual = document.getElementById("tbodyLaporanJual");
       tbodyJual.innerHTML = filteredJual.length === 0
-        ? `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Tidak ada data penjualan untuk filter ini.</td></tr>`
-        : filteredJual.map(g => `
+        ? `<tr><td colspan="8" class="px-3 py-4 text-center text-slate-400">Tidak ada data penjualan untuk filter ini.</td></tr>`
+        : filteredJual.map(g => {
+            const rincianHtml = (g.items || []).map(it =>
+              `<div class="text-[11px] leading-snug"><span class="font-semibold text-slate-800">${it.nama_voucher}</span> (@${formatRupiah(it.nominal)}): <strong class="text-blue-700">${it.terjual} pcs</strong> <span class="text-slate-500">(${formatRupiah(it.jumlah_terjual)})</span></div>`
+            ).join("");
+
+            return `
+              <tr class="hover:bg-slate-50 align-top">
+                <td class="px-3 py-2.5 font-medium whitespace-nowrap">${formatPeriodeLabel(g.periode)}</td>
+                <td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${g.server}</span></td>
+                <td class="px-3 py-2.5 font-semibold whitespace-nowrap">${g.agen}</td>
+                <td class="px-3 py-2.5 font-struk font-semibold text-blue-700 whitespace-nowrap">${g.id}</td>
+                <td class="px-3 py-2.5 space-y-0.5">${rincianHtml || "-"}</td>
+                <td class="px-3 py-2.5 text-right font-bold text-slate-800 whitespace-nowrap">${formatRupiah(g.voucherTerjual)}</td>
+                <td class="px-3 py-2.5 text-right font-bold text-emerald-700 whitespace-nowrap">${formatRupiah(g.bayar)}</td>
+                <td class="px-3 py-2.5 text-right font-bold text-rose-700 whitespace-nowrap">${formatRupiah(g.piutang)}</td>
+              </tr>
+            `;
+          }).join("");
+
+      const mapPerVoucher = {};
+      filteredJual.forEach(g => {
+        (g.items || []).forEach(it => {
+          const namaV = String(it.nama_voucher || "").trim();
+          const nom = Number(it.nominal) || 0;
+          const key = `${namaV.toLowerCase()}__${nom}`;
+          if (!mapPerVoucher[key]) {
+            mapPerVoucher[key] = { nama: namaV, nominal: nom, qty: 0, rupiah: 0 };
+          }
+          mapPerVoucher[key].qty += Number(it.terjual) || 0;
+          mapPerVoucher[key].rupiah += Number(it.jumlah_terjual) || 0;
+        });
+      });
+
+      const listPerVoucher = Object.values(mapPerVoucher).sort((a, b) => a.nominal - b.nominal);
+      const tbodyVoucher = document.getElementById("tbodyTotalJualPerVoucher");
+      tbodyVoucher.innerHTML = listPerVoucher.length === 0
+        ? `<tr><td colspan="4" class="px-3 py-3 text-center text-slate-400">Belum ada rekap penjualan per nama voucher.</td></tr>`
+        : listPerVoucher.map(v => `
             <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2 font-medium">${formatPeriodeLabel(g.periode)}</td>
-              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${g.server}</span></td>
-              <td class="px-3 py-2 font-semibold">${g.agen}</td>
-              <td class="px-3 py-2 font-struk font-semibold text-blue-700">${g.id}</td>
-              <td class="px-3 py-2 text-right font-bold text-slate-800">${formatRupiah(g.voucherTerjual)}</td>
-              <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(g.bayar)}</td>
-              <td class="px-3 py-2 text-right font-bold text-rose-700">${formatRupiah(g.piutang)}</td>
+              <td class="px-3 py-2 font-bold text-slate-800">${v.nama}</td>
+              <td class="px-3 py-2 text-right text-slate-600">${formatRupiah(v.nominal)}</td>
+              <td class="px-3 py-2 text-right font-bold text-blue-700">${v.qty} pcs</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(v.rupiah)}</td>
             </tr>
           `).join("");
 
-      // Rekap Penjualan per Server
       const mapSrvJual = {};
       filteredJual.forEach(g => {
         const s = g.server || "-";
@@ -2278,79 +2571,74 @@
             `;
           }).join("");
 
-      // 2. Penambahan Voucher (Rincian Voucher Lama & Voucher Baru + Total per Server)
-      const allTambah = kelompokkanPenambahan().filter(g => {
+      const filteredTambah = kelompokkanPenambahan().filter(g => {
         const matchPeriode = !periodeFilter || g.periode === periodeFilter;
         const matchServer = serverFilter === "ALL" || g.server === serverFilter;
-        const matchAgen = agenFilter === "ALL" || g.agen === agenFilter;
-        return matchPeriode && matchServer && matchAgen;
+        const matchAgen = agenFilter === "ALL" || g.agen.toLowerCase() === agenFilter.toLowerCase();
+        const matchTanggal = !tanggalFilter || g.tanggalISO === tanggalFilter;
+        return matchPeriode && matchServer && matchAgen && matchTanggal;
       });
 
       const detailRowsTambah = [];
-      const mapSrvTambah = {};
-
-      allTambah.forEach(g => {
-        const srv = g.server || "-";
-        if (!mapSrvTambah[srv]) {
-          mapSrvTambah[srv] = {
-            server: srv,
-            lamaQty: 0,
-            baruQty: 0,
-            totalQty: 0,
-            totalNominal: 0,
-            byJenis: {}
-          };
-        }
-
+      filteredTambah.forEach(g => {
         g.items.forEach(it => {
           detailRowsTambah.push({
+            tanggal: g.tanggal,
             periode: g.periode,
-            server: srv,
+            server: g.server,
             agen: g.agen,
             jenis: it.nama_voucher,
             nominal: it.nominal,
             lama: it.sisa_lama,
             baru: it.tambah_qty,
-            total: it.total_stok
+            totalStok: it.total_stok
           });
-
-          mapSrvTambah[srv].lamaQty += it.sisa_lama;
-          mapSrvTambah[srv].baruQty += it.tambah_qty;
-          mapSrvTambah[srv].totalQty += it.total_stok;
-          mapSrvTambah[srv].totalNominal += it.total_stok * it.nominal;
-
-          const jKey = `${it.nama_voucher} (${formatRupiah(it.nominal)})`;
-          if (!mapSrvTambah[srv].byJenis[jKey]) {
-            mapSrvTambah[srv].byJenis[jKey] = { lama: 0, baru: 0, total: 0 };
-          }
-          mapSrvTambah[srv].byJenis[jKey].lama += it.sisa_lama;
-          mapSrvTambah[srv].byJenis[jKey].baru += it.tambah_qty;
-          mapSrvTambah[srv].byJenis[jKey].total += it.total_stok;
         });
+      });
+
+      const mapSrvTambah = {};
+      detailRowsTambah.forEach(r => {
+        const srv = r.server || "-";
+        if (!mapSrvTambah[srv]) {
+          mapSrvTambah[srv] = { server: srv, lamaQty: 0, baruQty: 0, totalQty: 0, totalNominal: 0, byJenis: {} };
+        }
+        mapSrvTambah[srv].lamaQty += r.lama;
+        mapSrvTambah[srv].baruQty += r.baru;
+        mapSrvTambah[srv].totalQty += r.totalStok;
+        mapSrvTambah[srv].totalNominal += r.totalStok * r.nominal;
+
+        const jKey = `${r.jenis} (${formatRupiah(r.nominal)})`;
+        if (!mapSrvTambah[srv].byJenis[jKey]) {
+          mapSrvTambah[srv].byJenis[jKey] = { lama: 0, baru: 0, stok: 0 };
+        }
+        mapSrvTambah[srv].byJenis[jKey].lama += r.lama;
+        mapSrvTambah[srv].byJenis[jKey].baru += r.baru;
+        mapSrvTambah[srv].byJenis[jKey].stok += r.totalStok;
       });
 
       const tbodyTambah = document.getElementById("tbodyLaporanTambah");
       tbodyTambah.innerHTML = detailRowsTambah.length === 0
-        ? `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Tidak ada rincian penambahan voucher untuk filter ini.</td></tr>`
+        ? `<tr><td colspan="8" class="px-3 py-4 text-center text-slate-400">Tidak ada transaksi penambahan voucher untuk filter ini.</td></tr>`
         : detailRowsTambah.map(r => `
             <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2 font-medium">${formatPeriodeLabel(r.periode)}</td>
-              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${r.server}</span></td>
-              <td class="px-3 py-2 font-semibold">${r.agen}</td>
+              <td class="px-3 py-2 font-struk text-[11px] text-slate-600 whitespace-nowrap">${r.tanggal}</td>
+              <td class="px-3 py-2 font-medium whitespace-nowrap">${formatPeriodeLabel(r.periode)}</td>
+              <td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${r.server}</span></td>
+              <td class="px-3 py-2 font-semibold whitespace-nowrap">${r.agen}</td>
               <td class="px-3 py-2 font-semibold">${r.jenis} <span class="text-slate-400 font-normal">(@${formatRupiah(r.nominal)})</span></td>
               <td class="px-3 py-2 text-right font-medium text-slate-700">${r.lama} pcs</td>
               <td class="px-3 py-2 text-right font-bold text-indigo-700">+${r.baru} pcs</td>
-              <td class="px-3 py-2 text-right font-bold text-slate-900">${r.total} pcs</td>
+              <td class="px-3 py-2 text-right font-bold text-slate-900">${r.totalStok} pcs</td>
             </tr>
           `).join("");
 
       const tbodySrvTambah = document.getElementById("tbodyTotalTambahPerServer");
       const listSrvTambah = Object.values(mapSrvTambah);
       tbodySrvTambah.innerHTML = listSrvTambah.length === 0
-        ? `<tr><td colspan="6" class="px-3 py-3 text-center text-slate-400">Belum ada total penambahan voucher per server.</td></tr>`
+        ? `<tr><td colspan="6" class="px-3 py-3 text-center text-slate-400">Belum ada total penambahan per server.</td></tr>`
         : listSrvTambah.map(r => {
             const rincianJenisHtml = Object.entries(r.byJenis).map(([namaJ, valJ]) =>
-              `<div class="text-[11px]"><span class="font-semibold text-slate-800">${namaJ}:</span> Lama <strong>${valJ.lama}</strong> &bull; Baru <strong class="text-indigo-700">+${valJ.baru}</strong> &bull; Stok <strong>${valJ.total}</strong></div>`
+              `<div class="text-[11px]"><span class="font-semibold text-slate-800">${namaJ}:</span> Lama <strong>${valJ.lama}</strong> &bull; Baru <strong class="text-indigo-700">+${valJ.baru}</strong> &bull; Stok <strong>${valJ.stok}</strong></div>`
             ).join("");
 
             return `
@@ -2364,9 +2652,66 @@
               </tr>
             `;
           }).join("");
+
+      const rowsStokAgen = (db.stokAgen || [])
+        .map(sa => {
+          const agenNama = String(sa.Nama_Agen || "").trim();
+          const srv = String(getServerOfAgen(agenNama) || "-").trim();
+          const namaVoucher = String(sa.Nama_Voucher || "").trim();
+          const nominal = Number(sa.Nominal) || 0;
+          const stokAktif = Number(sa.Stok_Aktif) || 0;
+          const updateTerakhir = formatTanggalTampil(sa.Update_Terakhir);
+          return { server: srv, agen: agenNama, namaVoucher, nominal, stokAktif, updateTerakhir };
+        })
+        .filter(item => {
+          if (!item.agen) return false;
+          if (!isServerAllowed(item.server)) return false;
+          if (serverFilter !== "ALL" && item.server !== serverFilter) return false;
+          if (agenFilter !== "ALL" && item.agen.toLowerCase() !== agenFilter.toLowerCase()) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          if (a.server !== b.server) return a.server.localeCompare(b.server);
+          if (a.agen !== b.agen) return a.agen.localeCompare(b.agen);
+          return a.nominal - b.nominal;
+        });
+
+      const tbodyStokAgen = document.getElementById("tbodyLaporanStokAgen");
+      tbodyStokAgen.innerHTML = rowsStokAgen.length === 0
+        ? `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Tidak ada data di sheet Stok_Agen untuk filter ini.</td></tr>`
+        : rowsStokAgen.map(r => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-2 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${r.server}</span></td>
+              <td class="px-3 py-2 font-semibold whitespace-nowrap">${r.agen}</td>
+              <td class="px-3 py-2 font-medium">${r.namaVoucher}</td>
+              <td class="px-3 py-2 text-right">${formatRupiah(r.nominal)}</td>
+              <td class="px-3 py-2 text-right font-bold text-blue-700">${r.stokAktif} pcs</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(r.stokAktif * r.nominal)}</td>
+              <td class="px-3 py-2 font-struk text-[11px] text-slate-600 whitespace-nowrap">${r.updateTerakhir}</td>
+            </tr>
+          `).join("");
+
+      const mapSrvStok = {};
+      rowsStokAgen.forEach(r => {
+        const srv = r.server || "-";
+        if (!mapSrvStok[srv]) mapSrvStok[srv] = { server: srv, totalQty: 0, totalNilai: 0 };
+        mapSrvStok[srv].totalQty += r.stokAktif;
+        mapSrvStok[srv].totalNilai += r.stokAktif * r.nominal;
+      });
+
+      const tbodySrvStok = document.getElementById("tbodyTotalStokAgenPerServer");
+      const listSrvStok = Object.values(mapSrvStok);
+      tbodySrvStok.innerHTML = listSrvStok.length === 0
+        ? `<tr><td colspan="3" class="px-3 py-3 text-center text-slate-400">Belum ada total stok aktif per server.</td></tr>`
+        : listSrvStok.map(r => `
+            <tr class="bg-emerald-50/30">
+              <td class="px-3 py-2 font-bold text-emerald-900">${r.server}</td>
+              <td class="px-3 py-2 text-right font-bold text-slate-900">${r.totalQty} pcs</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(r.totalNilai)}</td>
+            </tr>
+          `).join("");
     }
 
-    // ==================== TAB 5: MASTER DATA & AKUN ====================
     function renderMasterTables() {
       const tbodySrv = document.getElementById("tbodyMasterServer");
       tbodySrv.innerHTML = db.servers.length === 0
