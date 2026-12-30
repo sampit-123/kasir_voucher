@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kasir &amp; Manajemen Agen Voucher (v1.8.5)</title>
+  <title>Kasir &amp; Manajemen Agen Voucher (v1.9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
@@ -12,13 +12,13 @@
     .font-struk { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
-<body class="bg-slate-200 text-slate-800 min-h-screen">
+<body class="bg-slate-100 text-slate-800 min-h-screen">
 
   <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 p-8">
       <div class="text-center mb-6">
-        <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">VOUCHER SYSTEM v1.8.5</span>
+        <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-2">VOUCHER SYSTEM v1.9</span>
         <h1 class="text-2xl font-bold text-slate-900">Kasir &amp; Agen Voucher</h1>
         <p class="text-sm text-slate-500 mt-1">Masuk untuk mengelola stok, penjualan &amp; piutang</p>
       </div>
@@ -41,7 +41,7 @@
   </div>
 
   <!-- ==================== MAIN APP ==================== -->
-<div id="appSection" class="hidden min-h-screen flex flex-col">
+  <div id="appSection" class="hidden min-h-screen flex flex-col">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -49,7 +49,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-slate-900 text-sm sm:text-base">Kasir Voucher</span>
-              <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">v1.8.5</span>
+              <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">v1.9</span>
             </div>
             <div class="text-xs text-slate-500">
               User: <strong id="displayUser" class="text-slate-700"></strong>
@@ -139,7 +139,9 @@
                 </div>
                 <div class="col-span-2 sm:col-span-5">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang (Paket &amp; Harga)</label>
-                  <select id="jualPaket" onchange="onSelectPaketJual()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+                  <select id="jualPaket" onchange="onSelectPaketJual()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                    <option value="">-- Pilih Agen Terlebih Dahulu --</option>
+                  </select>
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Stok Agen</label>
@@ -147,11 +149,11 @@
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Sisa Fisik</label>
-                  <input type="number" id="jualSisa" min="0" required class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="0" oninput="previewItemJual()" />
+                  <input type="number" id="jualSisa" min="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="0" onfocus="onFormZeroFocus('jualSisa')" oninput="previewItemJual()" />
                 </div>
                 <div class="sm:col-span-3">
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Retur (Rusak)</label>
-                  <input type="number" id="jualRetur" min="0" value="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" oninput="previewItemJual()" />
+                  <input type="number" id="jualRetur" min="0" value="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-sm bg-white" placeholder="0" onfocus="onFormZeroFocus('jualRetur')" oninput="previewItemJual()" />
                 </div>
                 <div class="col-span-2 sm:col-span-7 text-xs text-slate-600">
                   Estimasi Laku: <strong id="jualPrevQty" class="text-blue-700">0 pcs</strong> &bull; Subtotal: <strong id="jualPrevSub" class="text-emerald-700">Rp 0</strong>
@@ -207,8 +209,9 @@
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah yang Dibayarkan (Rp)</label>
                     <div class="relative flex items-center">
                       <span class="absolute left-3 text-xs font-bold text-slate-400 select-none">Rp</span>
-                      <input type="text" id="jualBayar" inputmode="numeric" value="0" placeholder="0" class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-bold font-struk text-emerald-700 text-right" oninput="onInputBayarJual()" />
+                      <input type="text" id="jualBayar" inputmode="numeric" value="0" placeholder="0" class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm bg-white font-bold font-struk text-emerald-700 text-right" onfocus="onBayarFocus()" oninput="onInputBayarJual()" />
                     </div>
+                    <p id="jualBayarWarning" class="hidden text-[11px] font-semibold text-rose-600 mt-1"></p>
                   </div>
                   <div class="bg-rose-50 px-3.5 py-2 rounded-lg border border-rose-200 flex justify-between items-center">
                     <span class="text-xs font-bold text-rose-800">PIUTANG / KURANG BAYAR</span>
@@ -722,6 +725,23 @@
           </div>
 
           <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">Total Stok Aktif di Agen per Jenis Voucher</h4>
+            <div class="overflow-x-auto border border-blue-200 rounded-lg">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-blue-50 text-blue-900 border-b border-blue-200 uppercase">
+                  <tr>
+                    <th class="px-3 py-2">Jenis Voucher</th>
+                    <th class="px-3 py-2 text-right">Nominal</th>
+                    <th class="px-3 py-2 text-right">Total Stok Aktif (pcs)</th>
+                    <th class="px-3 py-2 text-right">Total Nilai Stok Aktif (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTotalStokAgenPerJenis" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">Total Stok Aktif di Agen per Server</h4>
             <div class="overflow-x-auto border border-emerald-200 rounded-lg">
               <table class="w-full text-left text-xs">
@@ -867,34 +887,20 @@
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div class="flex items-center gap-2.5">
                 <h2 class="text-lg font-bold text-slate-900">Panduan Lengkap Kasir &amp; Manajemen Agen Voucher</h2>
-                <span class="text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">Versi 1.8.5</span>
+                <span class="text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">Versi 1.9</span>
               </div>
-              </div>
-
-
-            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 shrink-0 space-y-2">
-              <p class="text-xs font-medium text-slate-600">
-                Bantuan & dukungan teknis: <strong class="text-slate-900">Nurdin</strong>
-              </p>
-              <a href="https://wa.me/6281352799981" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg text-xs shadow transition w-full">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>WhatsApp: 0813 5279 9981</span>
-              </a>
+              <span class="text-xs text-slate-500">Sinkronisasi Google Sheets &amp; Cetak Struk PNG/JPG + WhatsApp</span>
             </div>
-          </div>
-
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3.5 space-y-1">
-                <div class="font-bold text-blue-900">Pembaharuan v1.8.5 (Terbaru)</div>
+                <div class="font-bold text-blue-900">Pembaharuan v1.9 (Terbaru)</div>
                 <p class="text-blue-950/85 leading-relaxed">
-                  Daftar item pada <strong>Tanda Terima Voucher</strong> (Kasir Tambah Voucher) disaring agar hanya menampilkan paket yang memiliki nilai <strong>Voucher Lama (&gt; 0)</strong> atau penambahan <strong>Voucher Baru (&gt; 0)</strong>, sehingga item bernilai 0 tidak memenuhi struk.
+                  Saat agen dipilih pada <strong>Kasir Penjualan &amp; Tagihan</strong>, seluruh stok voucher agen langsung tampil di tabel dengan kolom <strong>Sisa</strong> kosong (bernilai 0 jika tidak diklik), pengisian angka otomatis mengupdate <strong>Laku</strong>, serta validasi pembayaran wajib terisi (&gt; 0) dan tidak melebihi tagihan sebelum simpan.
                 </p>
               </div>
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
-                <div class="font-bold text-slate-800">Pembaruan Sebelumnya (v1.7 &amp; v1.8.x)</div>
+                <div class="font-bold text-slate-800">Pembaruan Sebelumnya (v1.7 – v1.8.5)</div>
                 <ul class="list-disc list-inside text-slate-600 space-y-0.5 leading-relaxed">
                   <li>Multi-server &amp; pembatasan hak akses server per akun Staf.</li>
                   <li>Format ribuan otomatis pada input pembayaran &amp; edit baris keranjang.</li>
@@ -910,9 +916,9 @@
               <h3 class="text-sm font-bold text-slate-900">1. Kasir Penjualan &amp; Penagihan</h3>
               <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
                 <li>Pilih <strong>Server</strong>, <strong>Pelanggan (Nama Agen)</strong>, dan <strong>Periode Tagihan</strong>.</li>
-                <li>Pilih paket voucher, lalu masukkan <strong>Sisa Fisik</strong> dan <strong>Retur (Rusak)</strong>. Sistem menghitung otomatis jumlah laku dan subtotal.</li>
-                <li>Klik <strong>+ Tambah ke Daftar Transaksi</strong> (gunakan tombol <em>Edit</em> atau <em>Hapus</em> bila perlu mengubah baris).</li>
-                <li>Isi <strong>Jumlah yang Dibayarkan (Rp)</strong> untuk melihat otomatis perhitungan <strong>Piutang / Kurang Bayar</strong>.</li>
+                <li>Setelah agen dipilih, seluruh paket stok voucher agen tampil di tabel dan pilihan paket; kolom <strong>Sisa</strong> dan <strong>Retur</strong> bernilai 0 jika tidak diklik, dan bila diisi maka <strong>Laku</strong> otomatis terhitung.</li>
+                <li>Sistem menghitung otomatis jumlah laku dan subtotal tiap paket.</li>
+                <li>Isi <strong>Jumlah yang Dibayarkan (Rp)</strong> (tidak boleh kosong, tidak boleh 0, dan tidak boleh melebihi total tagihan).</li>
                 <li>Klik <strong>Simpan ke Google Sheet</strong>, lalu cetak struk (PNG/JPG) atau kirim ringkasan via WhatsApp.</li>
               </ol>
             </div>
@@ -933,7 +939,7 @@
               <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
                 <li><strong>Riwayat Transaksi:</strong> Memuat ulang transaksi penjualan atau tambah voucher ke kasir untuk dicetak ulang, serta hapus batch transaksi (khusus Admin).</li>
                 <li><strong>Laporan Penjualan:</strong> Menampilkan transaksi per bulan, server, dan agen, lengkap dengan rekap per nama voucher dan per server.</li>
-                <li><strong>Laporan Penambahan &amp; Stok Agen:</strong> Memantau riwayat penambahan voucher (dapat difilter per tanggal) serta sisa stok aktif aktual di sheet <code>Stok_Agen</code>.</li>
+                <li><strong>Laporan Penambahan &amp; Stok Agen:</strong> Memantau riwayat penambahan voucher (dapat difilter per tanggal) serta sisa stok aktif aktual di sheet <code>Stok_Agen</code> beserta rekap per jenis voucher dan per server.</li>
               </ul>
             </div>
 
@@ -946,27 +952,23 @@
             </div>
           </div>
 
-       <!-- Catatan pembuat -->
-          <div class="bg-slate-900 text-slate-200 rounded-xl p-5 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-red-400">WARNING</h3>
-              
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="text-sm font-bold text-slate-900">Bantuan &amp; Dukungan</h3>
+              <p class="text-xs text-slate-500">Butuh bantuan teknis atau kendala penggunaan aplikasi? Hubungi dukungan melalui WhatsApp.</p>
             </div>
-            <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
-              <li>DILARANG MENGGUNAKAN APLIKASI INI TANPA IZIN, PENGGUNAAN SECARA ILEGAL DAPAT MENYEBABKAN DATABASE TERHAPUS DAN DICABUT PASSWORD LOGIN.</li>
-            </ul>
-          </div>
-
-            </div>
+            <a href="https://wa.me/6281352799981" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.66a11.85 11.85 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.43zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.99 1-3.65-.24-.38a9.84 9.84 0 0 1-1.51-5.23c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.44-4.43 9.87-9.87 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Hubungi WA 0813 5279 9981</span>
+            </a>
           </div>
         </div>
-
-     
       </section>
 
     </main>
   </div>
-
 
   <!-- ==================== MODAL KONFIRMASI SEBELUM CETAK ==================== -->
   <div id="modalKonfirmasiCetak" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1023,7 +1025,7 @@
       users: []
     };
 
-    let trxJual = { id: "", periode: "", server: "", agen: "", items: [], piutangAwal: 0, bayar: 0, saved: false };
+    let trxJual = { id: "", periode: "", server: "", agen: "", items: [], piutangAwal: 0, bayar: 0, bayarKosong: false, saved: false };
     let trxTambah = { id: "", periode: "", server: "", agen: "", items: [], saved: false };
     let pendingCetak = { tipe: null, mode: null };
 
@@ -1046,11 +1048,35 @@
       return digitsOnly ? Math.max(0, Number(digitsOnly)) : 0;
     }
 
-    function setNominalBayarInput(angka) {
-      const bersih = Math.max(0, Math.floor(Number(angka) || 0));
+    function setNominalBayarInput(angka, kosong = false) {
+      const bersih = kosong ? 0 : Math.max(0, Math.floor(Number(angka) || 0));
       trxJual.bayar = bersih;
+      trxJual.bayarKosong = Boolean(kosong);
       const el = document.getElementById("jualBayar");
-      if (el) el.value = bersih === 0 ? "0" : formatRibuan(bersih);
+      if (el) el.value = kosong ? "" : (bersih === 0 ? "0" : formatRibuan(bersih));
+    }
+
+    function onFormZeroFocus(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      if (el.value.trim() === "0" || Number(el.value) === 0) {
+        el.value = "";
+        previewItemJual();
+      }
+    }
+
+    function onBayarFocus() {
+      const el = document.getElementById("jualBayar");
+      if (!el) return;
+      const val = parseAngkaRibuan(el.value);
+      if (el.value.trim() === "" || el.value.trim() === "0" || val === 0) {
+        el.value = "";
+        trxJual.bayar = 0;
+        trxJual.bayarKosong = true;
+        trxJual.saved = false;
+        updateStatusBadges();
+        syncStrukAndSummaryJual();
+      }
     }
 
     function getPeriodeSekarang() {
@@ -1323,6 +1349,7 @@
           }
           document.getElementById("jualPiutangTerdaftar").textContent = formatRupiah(trxJual.piutangAwal);
 
+          populateJualPaketForAgen(document.getElementById("jualAgen").value);
           onSelectPaketJual();
           onSelectPaketTambah();
           renderKeranjangJual();
@@ -1389,11 +1416,78 @@
       }
     }
 
+    function getStokListForAgen(namaAgen) {
+      if (!namaAgen) return [];
+      const fromKeranjang = (trxJual.agen && String(trxJual.agen).trim().toLowerCase() === String(namaAgen).trim().toLowerCase() && trxJual.items.length > 0)
+        ? trxJual.items.map(it => ({
+            Nama_Voucher: String(it.nama_voucher || "").trim(),
+            Nominal: Number(it.nominal) || 0,
+            Stok_Aktif: Number(it.stok) || 0
+          }))
+        : [];
+
+      const seen = new Set();
+      const result = [];
+
+      const addRow = (namaV, nom, stok) => {
+        const cleanName = String(namaV || "").trim();
+        const cleanNom = Number(nom) || 0;
+        if (!cleanName) return;
+        const key = `${cleanName.toLowerCase()}__${cleanNom}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        result.push({
+          Nama_Voucher: cleanName,
+          Nominal: cleanNom,
+          Stok_Aktif: Number(stok) || 0
+        });
+      };
+
+      fromKeranjang.forEach(r => addRow(r.Nama_Voucher, r.Nominal, r.Stok_Aktif));
+      (db.stokAgen || []).forEach(sa => {
+        if (String(sa.Nama_Agen || "").trim().toLowerCase() !== String(namaAgen).trim().toLowerCase()) return;
+        addRow(sa.Nama_Voucher, sa.Nominal, sa.Stok_Aktif);
+      });
+
+      return result;
+    }
+
+    function populateJualPaketForAgen(namaAgen, preferredValue = null) {
+      const el = document.getElementById("jualPaket");
+      if (!el) return;
+      const prevVal = preferredValue !== null ? preferredValue : el.value;
+      el.innerHTML = "";
+
+      if (!namaAgen) {
+        el.add(new Option("-- Pilih Agen Terlebih Dahulu --", ""));
+        el.value = "";
+        return;
+      }
+
+      const stokList = getStokListForAgen(namaAgen);
+      if (stokList.length === 0) {
+        el.add(new Option("-- Tidak Ada Stok di Agen Ini --", ""));
+        el.value = "";
+        return;
+      }
+
+      stokList.forEach((item, idx) => {
+        el.add(new Option(`${item.Nama_Voucher} - ${formatRupiah(item.Nominal)} (Stok: ${item.Stok_Aktif})`, String(idx)));
+      });
+
+      if (prevVal !== "" && stokList[Number(prevVal)]) {
+        el.value = String(prevVal);
+      } else {
+        el.value = "0";
+      }
+    }
+
     function renderDropdowns() {
       const prevJualSrv = document.getElementById("jualServer").value;
       const prevJualAgen = document.getElementById("jualAgen").value;
       populateServerSelect("jualServer", prevJualSrv, false);
       populateAgenSelectForServer("jualAgen", document.getElementById("jualServer").value, prevJualAgen);
+      populateJualPaketForAgen(document.getElementById("jualAgen").value);
 
       const prevTmbSrv = document.getElementById("tmbServer").value;
       const prevTmbAgen = document.getElementById("tmbAgen").value;
@@ -1415,15 +1509,13 @@
         if (prevM) srvMasterAgen.value = prevM;
       }
 
-      ["jualPaket", "tmbPaket"].forEach(id => {
-        const el = document.getElementById(id);
-        const prev = el.value;
-        el.innerHTML = "";
-        db.voucher.forEach((v, idx) => {
-          el.add(new Option(`${v.Nama_Voucher} - ${formatRupiah(v.Nominal)}`, idx));
-        });
-        if (prev !== "" && db.voucher[prev]) el.value = prev;
+      const elTmb = document.getElementById("tmbPaket");
+      const prevTmb = elTmb.value;
+      elTmb.innerHTML = "";
+      db.voucher.forEach((v, idx) => {
+        elTmb.add(new Option(`${v.Nama_Voucher} - ${formatRupiah(v.Nominal)}`, idx));
       });
+      if (prevTmb !== "" && db.voucher[prevTmb]) elTmb.value = prevTmb;
     }
 
     function onChangeLapServer(keepAgen = false) {
@@ -1445,6 +1537,40 @@
         Number(x.Nominal) === Number(nominal)
       );
       return s ? (Number(s.Stok_Aktif) || 0) : 0;
+    }
+
+    function buildStokItemsForAgen(namaAgen) {
+      if (!namaAgen) return [];
+      const seen = new Set();
+      const rows = [];
+
+      (db.stokAgen || []).forEach(sa => {
+        if (String(sa.Nama_Agen || "").trim().toLowerCase() !== String(namaAgen).trim().toLowerCase()) return;
+        const namaV = String(sa.Nama_Voucher || "").trim();
+        const nom = Number(sa.Nominal) || 0;
+        if (!namaV) return;
+        const key = `${namaV.toLowerCase()}__${nom}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        const stok = Number(sa.Stok_Aktif) || 0;
+        const sisa = 0;
+        const retur = 0;
+        const terjual = Math.max(0, stok - sisa - retur);
+        rows.push({
+          nama_voucher: namaV,
+          nominal: nom,
+          stok,
+          sisa,
+          retur,
+          sisaTouched: false,
+          returTouched: false,
+          terjual,
+          jumlah_terjual: terjual * nom
+        });
+      });
+
+      return rows;
     }
 
     function getPiutangTerdaftarAgen(namaAgen) {
@@ -1477,7 +1603,9 @@
       btn.textContent = "💾 Simpan Perubahan Baris";
       btn.className = "w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-3 rounded-lg text-xs transition";
 
-      const vIdx = db.voucher.findIndex(v =>
+      populateJualPaketForAgen(trxJual.agen);
+      const stokList = getStokListForAgen(trxJual.agen);
+      const vIdx = stokList.findIndex(v =>
         String(v.Nama_Voucher).trim() === String(item.nama_voucher).trim() &&
         Number(v.Nominal) === Number(item.nominal)
       );
@@ -1509,14 +1637,16 @@
         items: [],
         piutangAwal: 0,
         bayar: 0,
+        bayarKosong: false,
         saved: false
       };
 
       document.getElementById("jualIdDisplay").textContent = trxJual.id;
       document.getElementById("jualPiutangTerdaftar").textContent = formatRupiah(0);
-      setNominalBayarInput(0);
+      setNominalBayarInput(0, false);
       document.getElementById("jualSisa").value = "";
       document.getElementById("jualRetur").value = "0";
+      populateJualPaketForAgen("");
       onSelectPaketJual();
       renderKeranjangJual();
       updateStatusBadges();
@@ -1537,8 +1667,9 @@
       trxJual.piutangAwal = 0;
       trxJual.saved = false;
       populateAgenSelectForServer("jualAgen", srvBaru, "");
+      populateJualPaketForAgen("");
       document.getElementById("jualPiutangTerdaftar").textContent = formatRupiah(0);
-      setNominalBayarInput(0);
+      setNominalBayarInput(0, false);
       onSelectPaketJual();
       renderKeranjangJual();
       updateStatusBadges();
@@ -1552,15 +1683,16 @@
           document.getElementById("jualAgen").value = trxJual.agen || "";
           return;
         }
-        trxJual.items = [];
       }
       batalEditItemJual();
       trxJual.agen = agenBaru;
       trxJual.server = agenBaru ? (getServerOfAgen(agenBaru) || document.getElementById("jualServer").value) : document.getElementById("jualServer").value;
       trxJual.piutangAwal = agenBaru ? getPiutangTerdaftarAgen(agenBaru) : 0;
+      trxJual.items = agenBaru ? buildStokItemsForAgen(agenBaru) : [];
       trxJual.saved = false;
-      setNominalBayarInput(0);
+      setNominalBayarInput(0, false);
       document.getElementById("jualPiutangTerdaftar").textContent = formatRupiah(trxJual.piutangAwal);
+      populateJualPaketForAgen(agenBaru, "0");
       onSelectPaketJual();
       renderKeranjangJual();
       updateStatusBadges();
@@ -1575,24 +1707,34 @@
 
     function onInputBayarJual() {
       const el = document.getElementById("jualBayar");
+      const isKosong = el.value.trim() === "";
       const rawVal = parseAngkaRibuan(el.value);
       trxJual.bayar = rawVal;
-      el.value = el.value.trim() === "" ? "" : formatRibuan(rawVal);
+      trxJual.bayarKosong = isKosong;
+      el.value = isKosong ? "" : formatRibuan(rawVal);
       trxJual.saved = false;
       renderKeranjangJual();
       updateStatusBadges();
     }
 
+    function getSelectedJualPaketObj() {
+      const agen = document.getElementById("jualAgen").value;
+      if (!agen) return null;
+      const stokList = getStokListForAgen(agen);
+      const idx = Number(document.getElementById("jualPaket").value);
+      return stokList[idx] || null;
+    }
+
     function onSelectPaketJual() {
       const agen = document.getElementById("jualAgen").value;
-      const vObj = db.voucher[document.getElementById("jualPaket").value];
-      const stok = (agen && vObj) ? getStokAktifAgen(agen, vObj.Nama_Voucher, vObj.Nominal) : 0;
+      const vObj = getSelectedJualPaketObj();
+      const stok = (agen && vObj) ? Number(vObj.Stok_Aktif) || 0 : 0;
       document.getElementById("jualStok").value = stok;
       previewItemJual();
     }
 
     function previewItemJual() {
-      const vObj = db.voucher[document.getElementById("jualPaket").value];
+      const vObj = getSelectedJualPaketObj();
       const nominal = vObj ? Number(vObj.Nominal) : 0;
       const stok = Number(document.getElementById("jualStok").value) || 0;
       const sisa = Number(document.getElementById("jualSisa").value) || 0;
@@ -1602,15 +1744,90 @@
       document.getElementById("jualPrevSub").textContent = formatRupiah(terjual * nominal);
     }
 
+    function onInlineRowFocus(idx, field) {
+      const item = trxJual.items[idx];
+      if (!item) return;
+      if (field === "sisa") {
+        item.sisaTouched = true;
+        const sisaEl = document.getElementById(`inlineSisaJual_${idx}`);
+        if (sisaEl && (sisaEl.value === "0" || Number(sisaEl.value) === 0)) {
+          sisaEl.value = "";
+        }
+      } else if (field === "retur") {
+        item.returTouched = true;
+        const returEl = document.getElementById(`inlineReturJual_${idx}`);
+        if (returEl && (returEl.value === "0" || Number(returEl.value) === 0)) {
+          returEl.value = "";
+        }
+      }
+    }
+
+    function onInlineRowJualInput(idx) {
+      const item = trxJual.items[idx];
+      if (!item) return;
+      const sisaEl = document.getElementById(`inlineSisaJual_${idx}`);
+      const returEl = document.getElementById(`inlineReturJual_${idx}`);
+      if (sisaEl && sisaEl.value !== "") item.sisaTouched = true;
+      if (returEl && returEl.value !== "") item.returTouched = true;
+
+      const sisa = sisaEl && sisaEl.value.trim() !== "" ? Math.max(0, Number(sisaEl.value) || 0) : 0;
+      const retur = returEl && returEl.value.trim() !== "" ? Math.max(0, Number(returEl.value) || 0) : 0;
+      const stok = Number(item.stok) || 0;
+      const terjual = Math.max(0, stok - sisa - retur);
+      const subtotal = terjual * (Number(item.nominal) || 0);
+
+      item.sisa = sisa;
+      item.retur = retur;
+      item.terjual = terjual;
+      item.jumlah_terjual = subtotal;
+      trxJual.saved = false;
+      updateStatusBadges();
+
+      const lakuCell = document.getElementById(`inlineLakuJual_${idx}`);
+      const subCell = document.getElementById(`inlineSubJual_${idx}`);
+      if (lakuCell) lakuCell.value = terjual;
+      if (subCell) subCell.textContent = formatRupiah(subtotal);
+
+      syncStrukAndSummaryJual();
+    }
+
+    function onInlineRowLakuInput(idx) {
+      const item = trxJual.items[idx];
+      if (!item) return;
+      const lakuEl = document.getElementById(`inlineLakuJual_${idx}`);
+      const returEl = document.getElementById(`inlineReturJual_${idx}`);
+      const sisaEl = document.getElementById(`inlineSisaJual_${idx}`);
+      const stok = Number(item.stok) || 0;
+      const retur = returEl && returEl.value.trim() !== "" ? Math.max(0, Number(returEl.value) || 0) : 0;
+      const terjual = Math.max(0, Math.min(stok - retur, Number(lakuEl ? lakuEl.value : item.terjual) || 0));
+      const sisa = Math.max(0, stok - retur - terjual);
+      const subtotal = terjual * (Number(item.nominal) || 0);
+
+      item.terjual = terjual;
+      item.sisa = sisa;
+      item.retur = retur;
+      item.sisaTouched = true;
+      item.jumlah_terjual = subtotal;
+      trxJual.saved = false;
+      updateStatusBadges();
+
+      if (sisaEl) sisaEl.value = sisa > 0 ? sisa : "";
+      if (lakuEl) lakuEl.value = terjual;
+      const subCell = document.getElementById(`inlineSubJual_${idx}`);
+      if (subCell) subCell.textContent = formatRupiah(subtotal);
+
+      syncStrukAndSummaryJual();
+    }
+
     document.getElementById("formAddItemJual").addEventListener("submit", (e) => {
       e.preventDefault();
       const srv = document.getElementById("jualServer").value;
       const agen = document.getElementById("jualAgen").value;
-      const vObj = db.voucher[document.getElementById("jualPaket").value];
+      const vObj = getSelectedJualPaketObj();
       if (!srv) return alert("Silakan pilih server terlebih dahulu.");
       if (!isServerAllowed(srv)) return alert("Anda tidak memiliki hak akses ke server ini.");
       if (!agen) return alert("Silakan pilih pelanggan (agen) terlebih dahulu.");
-      if (!vObj) return alert("Pilih paket voucher.");
+      if (!vObj) return alert("Pilih paket voucher sesuai stok agen.");
 
       trxJual.server = srv;
       trxJual.agen = agen;
@@ -1627,6 +1844,8 @@
         stok,
         sisa,
         retur,
+        sisaTouched: sisa > 0,
+        returTouched: retur > 0,
         terjual,
         jumlah_terjual: subtotal
       };
@@ -1676,10 +1895,37 @@
       return { voucherTerjual, piutangLama, totalTagihan, dibayarkan, piutangBaru };
     }
 
-    function renderKeranjangJual() {
-      const tbody = document.getElementById("tbodyKeranjangJual");
+    function validasiPembayaranJual() {
+      const bayarEl = document.getElementById("jualBayar");
+      const warnEl = document.getElementById("jualBayarWarning");
+      const isKosong = trxJual.bayarKosong || (bayarEl && bayarEl.value.trim() === "");
+      const { totalTagihan, dibayarkan } = hitungKalkulasiJual();
+
+      if (isKosong || dibayarkan <= 0) {
+        if (warnEl) {
+          warnEl.textContent = "Jumlah yang dibayarkan wajib diisi dan tidak boleh bernilai 0 sebelum menyimpan.";
+          warnEl.classList.remove("hidden");
+        }
+        return "Jumlah yang dibayarkan tidak boleh kosong atau bernilai 0. Silakan isi nominal pembayaran terlebih dahulu sebelum menyimpan ke Google Sheet.";
+      }
+
+      if (dibayarkan > totalTagihan) {
+        if (warnEl) {
+          warnEl.textContent = `Peringatan: Jumlah dibayarkan (${formatRupiah(dibayarkan)}) melebihi Total Tagihan (${formatRupiah(totalTagihan)}).`;
+          warnEl.classList.remove("hidden");
+        }
+        return `Jumlah yang dibayarkan (${formatRupiah(dibayarkan)}) melebihi Total Tagihan (${formatRupiah(totalTagihan)}). Data tidak dapat disimpan sebelum diperbaiki.`;
+      }
+
+      if (warnEl) {
+        warnEl.textContent = "";
+        warnEl.classList.add("hidden");
+      }
+      return null;
+    }
+
+    function syncStrukAndSummaryJual() {
       const strukItems = document.getElementById("strukJualItems");
-      tbody.innerHTML = "";
       strukItems.innerHTML = "";
 
       const agenObj = db.agen.find(a => a.Nama_Agen === trxJual.agen);
@@ -1691,40 +1937,19 @@
       document.getElementById("strukJualWa").textContent = agenObj ? agenObj.No_WA : "-";
       document.getElementById("strukJualWaktu").textContent = getWaktuSekarang();
 
-      if (trxJual.items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="px-3 py-4 text-center text-slate-400">Keranjang transaksi masih kosong. Tambahkan paket voucher di atas.</td></tr>`;
-      } else {
-        trxJual.items.forEach((item, idx) => {
-          const isEditing = editingJualIndex === idx;
-          tbody.innerHTML += `
-            <tr class="${isEditing ? 'bg-amber-50' : ''}">
-              <td class="px-3 py-2 font-semibold">${item.nama_voucher}</td>
-              <td class="px-3 py-2 text-right">${formatRupiah(item.nominal)}</td>
-              <td class="px-3 py-2 text-right">${item.stok}</td>
-              <td class="px-3 py-2 text-right font-semibold">${item.sisa}</td>
-              <td class="px-3 py-2 text-right text-amber-600">${item.retur}</td>
-              <td class="px-3 py-2 text-right font-bold text-blue-600">${item.terjual}</td>
-              <td class="px-3 py-2 text-right font-bold text-emerald-600">${formatRupiah(item.jumlah_terjual)}</td>
-              <td class="px-3 py-2 text-center whitespace-nowrap space-x-2">
-                <button type="button" onclick="editItemKeranjangJual(${idx})" class="text-amber-600 hover:underline font-semibold">Edit</button>
-                <button type="button" onclick="hapusItemKeranjangJual(${idx})" class="text-red-500 hover:underline font-semibold">Hapus</button>
-              </td>
-            </tr>
-          `;
-
-          strukItems.innerHTML += `
-            <tr>
-              <td class="py-1.5">
-                <div class="font-bold">${item.nama_voucher}</div>
-                <div class="text-[10px] text-slate-500">@${formatRupiah(item.nominal)}</div>
-              </td>
-              <td class="py-1.5 text-right">${item.stok}/${item.sisa}/${item.retur}</td>
-              <td class="py-1.5 text-right font-bold">${item.terjual}</td>
-              <td class="py-1.5 text-right font-bold">${formatRupiah(item.jumlah_terjual)}</td>
-            </tr>
-          `;
-        });
-      }
+      trxJual.items.forEach(item => {
+        strukItems.innerHTML += `
+          <tr>
+            <td class="py-1.5">
+              <div class="font-bold">${item.nama_voucher}</div>
+              <div class="text-[10px] text-slate-500">@${formatRupiah(item.nominal)}</div>
+            </td>
+            <td class="py-1.5 text-right">${item.stok}/${item.sisa}/${item.retur}</td>
+            <td class="py-1.5 text-right font-bold">${item.terjual}</td>
+            <td class="py-1.5 text-right font-bold">${formatRupiah(item.jumlah_terjual)}</td>
+          </tr>
+        `;
+      });
 
       const { voucherTerjual, piutangLama, totalTagihan, dibayarkan, piutangBaru } = hitungKalkulasiJual();
       document.getElementById("sumVoucherTerjual").textContent = formatRupiah(voucherTerjual);
@@ -1737,6 +1962,59 @@
       document.getElementById("strukJualTotal").textContent = formatRupiah(totalTagihan);
       document.getElementById("strukJualBayar").textContent = formatRupiah(dibayarkan);
       document.getElementById("strukJualPiutangBaru").textContent = formatRupiah(piutangBaru);
+
+      const warnEl = document.getElementById("jualBayarWarning");
+      if (warnEl) {
+        const isKosong = trxJual.bayarKosong || (document.getElementById("jualBayar").value.trim() === "");
+        if (isKosong || dibayarkan <= 0) {
+          warnEl.textContent = "Jumlah yang dibayarkan tidak boleh kosong atau 0 — isi nominal sebelum menyimpan.";
+          warnEl.classList.remove("hidden");
+        } else if (dibayarkan > totalTagihan) {
+          warnEl.textContent = `Peringatan: Pembayaran (${formatRupiah(dibayarkan)}) melebihi Total Tagihan (${formatRupiah(totalTagihan)}).`;
+          warnEl.classList.remove("hidden");
+        } else {
+          warnEl.textContent = "";
+          warnEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderKeranjangJual() {
+      const tbody = document.getElementById("tbodyKeranjangJual");
+      tbody.innerHTML = "";
+
+      if (trxJual.items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-3 py-4 text-center text-slate-400">Keranjang transaksi masih kosong. Pilih agen untuk memuat stok atau tambahkan paket voucher di atas.</td></tr>`;
+      } else {
+        trxJual.items.forEach((item, idx) => {
+          const isEditing = editingJualIndex === idx;
+          const sisaVal = item.sisaTouched ? String(item.sisa) : "";
+          const returVal = item.returTouched ? String(item.retur) : "0";
+          tbody.innerHTML += `
+            <tr class="${isEditing ? 'bg-amber-50' : ''}">
+              <td class="px-3 py-2 font-semibold">${item.nama_voucher}</td>
+              <td class="px-3 py-2 text-right">${formatRupiah(item.nominal)}</td>
+              <td class="px-3 py-2 text-right font-semibold">${item.stok}</td>
+              <td class="px-3 py-2 text-right">
+                <input id="inlineSisaJual_${idx}" type="number" min="0" max="${item.stok}" value="${sisaVal}" placeholder="" onfocus="onInlineRowFocus(${idx}, 'sisa')" oninput="onInlineRowJualInput(${idx})" class="w-16 px-1.5 py-1 rounded border border-slate-300 text-right font-semibold bg-white" />
+              </td>
+              <td class="px-3 py-2 text-right">
+                <input id="inlineReturJual_${idx}" type="number" min="0" max="${item.stok}" value="${returVal}" placeholder="0" onfocus="onInlineRowFocus(${idx}, 'retur')" oninput="onInlineRowJualInput(${idx})" class="w-16 px-1.5 py-1 rounded border border-amber-300 text-right text-amber-700 font-semibold bg-white" />
+              </td>
+              <td class="px-3 py-2 text-right">
+                <input id="inlineLakuJual_${idx}" type="number" min="0" max="${item.stok}" value="${item.terjual}" oninput="onInlineRowLakuInput(${idx})" class="w-16 px-1.5 py-1 rounded border border-blue-300 text-right font-bold text-blue-700 bg-white" />
+              </td>
+              <td id="inlineSubJual_${idx}" class="px-3 py-2 text-right font-bold text-emerald-600">${formatRupiah(item.jumlah_terjual)}</td>
+              <td class="px-3 py-2 text-center whitespace-nowrap space-x-2">
+                <button type="button" onclick="editItemKeranjangJual(${idx})" class="text-amber-600 hover:underline font-semibold">Edit</button>
+                <button type="button" onclick="hapusItemKeranjangJual(${idx})" class="text-red-500 hover:underline font-semibold">Hapus</button>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      syncStrukAndSummaryJual();
     }
 
     async function simpanTransaksiJual(silent = false) {
@@ -1757,8 +2035,21 @@
         alert("Tambahkan minimal 1 paket voucher ke keranjang transaksi.");
         return false;
       }
+
+      const bayarInputEl = document.getElementById("jualBayar");
+      trxJual.bayarKosong = bayarInputEl.value.trim() === "";
+      trxJual.bayar = parseAngkaRibuan(bayarInputEl.value);
+      syncStrukAndSummaryJual();
+
+      const pesanValidasi = validasiPembayaranJual();
+      if (pesanValidasi) {
+        alert(pesanValidasi);
+        bayarInputEl.focus();
+        return false;
+      }
+
       const periodeVal = document.getElementById("jualPeriode").value || getPeriodeSekarang();
-      const bayarVal = parseAngkaRibuan(document.getElementById("jualBayar").value);
+      const bayarVal = trxJual.bayar;
 
       document.getElementById("loadingBar").classList.remove("hidden");
       try {
@@ -1779,7 +2070,7 @@
         if (data.status === "success") {
           trxJual.server = srv;
           trxJual.periode = periodeVal;
-          setNominalBayarInput(bayarVal);
+          setNominalBayarInput(bayarVal, false);
           trxJual.saved = true;
           updateStatusBadges();
           await loadAllData();
@@ -2410,17 +2701,20 @@
         periode: group.periode || getPeriodeSekarang(),
         server: group.server || getServerOfAgen(group.agen),
         agen: group.agen,
-        items: group.items,
+        items: group.items.map(it => ({ ...it, sisaTouched: true, returTouched: true })),
         piutangAwal: piutangAwalReconstruct,
         bayar: group.bayar,
+        bayarKosong: false,
         saved: true
       };
       document.getElementById("jualIdDisplay").textContent = trxJual.id;
       document.getElementById("jualPeriode").value = trxJual.periode;
       populateServerSelect("jualServer", trxJual.server, false);
       populateAgenSelectForServer("jualAgen", document.getElementById("jualServer").value, trxJual.agen);
+      populateJualPaketForAgen(trxJual.agen, "0");
+      onSelectPaketJual();
       document.getElementById("jualPiutangTerdaftar").textContent = formatRupiah(trxJual.piutangAwal);
-      setNominalBayarInput(trxJual.bayar);
+      setNominalBayarInput(trxJual.bayar, false);
       renderKeranjangJual();
       updateStatusBadges();
       switchTab("tabKasirJual");
@@ -2688,6 +2982,29 @@
               <td class="px-3 py-2 text-right font-bold text-blue-700">${r.stokAktif} pcs</td>
               <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(r.stokAktif * r.nominal)}</td>
               <td class="px-3 py-2 font-struk text-[11px] text-slate-600 whitespace-nowrap">${r.updateTerakhir}</td>
+            </tr>
+          `).join("");
+
+      const mapJenisStok = {};
+      rowsStokAgen.forEach(r => {
+        const key = `${r.namaVoucher.toLowerCase()}__${r.nominal}`;
+        if (!mapJenisStok[key]) {
+          mapJenisStok[key] = { namaVoucher: r.namaVoucher, nominal: r.nominal, totalQty: 0, totalNilai: 0 };
+        }
+        mapJenisStok[key].totalQty += r.stokAktif;
+        mapJenisStok[key].totalNilai += r.stokAktif * r.nominal;
+      });
+
+      const tbodyJenisStok = document.getElementById("tbodyTotalStokAgenPerJenis");
+      const listJenisStok = Object.values(mapJenisStok).sort((a, b) => a.nominal - b.nominal);
+      tbodyJenisStok.innerHTML = listJenisStok.length === 0
+        ? `<tr><td colspan="4" class="px-3 py-3 text-center text-slate-400">Belum ada total stok aktif per jenis voucher.</td></tr>`
+        : listJenisStok.map(r => `
+            <tr class="bg-blue-50/30">
+              <td class="px-3 py-2 font-bold text-blue-900">${r.namaVoucher}</td>
+              <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(r.nominal)}</td>
+              <td class="px-3 py-2 text-right font-bold text-blue-700">${r.totalQty} pcs</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatRupiah(r.totalNilai)}</td>
             </tr>
           `).join("");
 
